@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:activiti="http://activiti.org/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" typeLanguage="http://www.w3.org/2001/XMLSchema" expressionLanguage="http://www.w3.org/1999/XPath" targetNamespace="http://www.activiti.org/processdef">
+  <process id="jiaban02" isExecutable="true">
+    <startEvent id="sid-BD1075EB-7530-4FF8-B33A-E16E8BDE9F2B"></startEvent>
+    <userTask id="sid-7EB06920-8DC2-4588-A935-E6CD227D2666" name="经理审批">
+      <extensionElements>
+        <activiti:taskListener event="create" class="com.atguigu.auth.MyTaskListener"></activiti:taskListener>
+      </extensionElements>
+    </userTask>
+    <userTask id="sid-02A0319C-BB96-46CA-809A-B529FBA70837" name="人事审批">
+      <extensionElements>
+        <activiti:taskListener event="create" class="com.atguigu.auth.MyTaskListener"></activiti:taskListener>
+      </extensionElements>
+    </userTask>
+    <endEvent id="sid-C9AD9A82-2ABA-4135-B543-416FFD9D0289"></endEvent>
+    <sequenceFlow id="sid-FF25DEC4-E901-4208-AEF9-80352A98B3C7" sourceRef="sid-BD1075EB-7530-4FF8-B33A-E16E8BDE9F2B" targetRef="sid-7EB06920-8DC2-4588-A935-E6CD227D2666"></sequenceFlow>
+    <sequenceFlow id="sid-C22DD93D-7DDD-4E44-A3C9-46B49B85E67B" sourceRef="sid-7EB06920-8DC2-4588-A935-E6CD227D2666" targetRef="sid-02A0319C-BB96-46CA-809A-B529FBA70837"></sequenceFlow>
+    <sequenceFlow id="sid-07EC33D3-2301-4733-B395-CC6ACC877C9A" sourceRef="sid-02A0319C-BB96-46CA-809A-B529FBA70837" targetRef="sid-C9AD9A82-2ABA-4135-B543-416FFD9D0289"></sequenceFlow>
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_jiaban02">
+    <bpmndi:BPMNPlane bpmnElement="jiaban02" id="BPMNPlane_jiaban02">
+      <bpmndi:BPMNShape bpmnElement="sid-BD1075EB-7530-4FF8-B33A-E16E8BDE9F2B" id="BPMNShape_sid-BD1075EB-7530-4FF8-B33A-E16E8BDE9F2B">
+        <omgdc:Bounds height="30.0" width="30.0" x="307.5" y="268.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-7EB06920-8DC2-4588-A935-E6CD227D2666" id="BPMNShape_sid-7EB06920-8DC2-4588-A935-E6CD227D2666">
+        <omgdc:Bounds height="80.0" width="100.0" x="405.0" y="240.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-02A0319C-BB96-46CA-809A-B529FBA70837" id="BPMNShape_sid-02A0319C-BB96-46CA-809A-B529FBA70837">
+        <omgdc:Bounds height="80.0" width="100.0" x="585.0" y="243.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-C9AD9A82-2ABA-4135-B543-416FFD9D0289" id="BPMNShape_sid-C9AD9A82-2ABA-4135-B543-416FFD9D0289">
+        <omgdc:Bounds height="28.0" width="28.0" x="750.0" y="269.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge bpmnElement="sid-FF25DEC4-E901-4208-AEF9-80352A98B3C7" id="BPMNEdge_sid-FF25DEC4-E901-4208-AEF9-80352A98B3C7">
+        <omgdi:waypoint x="337.5" y="283.0"></omgdi:waypoint>
+        <omgdi:waypoint x="371.25" y="283.0"></omgdi:waypoint>
+        <omgdi:waypoint x="371.25" y="280.0"></omgdi:waypoint>
+        <omgdi:waypoint x="405.0" y="280.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-C22DD93D-7DDD-4E44-A3C9-46B49B85E67B" id="BPMNEdge_sid-C22DD93D-7DDD-4E44-A3C9-46B49B85E67B">
+        <omgdi:waypoint x="505.0" y="280.0"></omgdi:waypoint>
+        <omgdi:waypoint x="545.0" y="280.0"></omgdi:waypoint>
+        <omgdi:waypoint x="545.0" y="283.0"></omgdi:waypoint>
+        <omgdi:waypoint x="585.0" y="283.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-07EC33D3-2301-4733-B395-CC6ACC877C9A" id="BPMNEdge_sid-07EC33D3-2301-4733-B395-CC6ACC877C9A">
+        <omgdi:waypoint x="685.0" y="283.0"></omgdi:waypoint>
+        <omgdi:waypoint x="750.0" y="283.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

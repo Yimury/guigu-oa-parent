@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:activiti="http://activiti.org/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" typeLanguage="http://www.w3.org/2001/XMLSchema" expressionLanguage="http://www.w3.org/1999/XPath" targetNamespace="http://www.activiti.org/processdef">
+  <process id="qingjia002" isExecutable="true">
+    <startEvent id="sid-7E4060DA-1852-4144-BAD6-1FF14BF43CA6"></startEvent>
+    <userTask id="sid-913018C1-B6B6-4502-973D-9FBC20D67082" name="总经理审批" activiti:assignee="gousheng"></userTask>
+    <userTask id="sid-9A46D92A-11B6-4D7F-8B8B-37E4CA9EE31D" name="部门经理审批" activiti:assignee="zhao6"></userTask>
+    <userTask id="sid-1EC610BC-E793-4C93-B914-9BF494CFAF52" name="人事备案" activiti:assignee="xiaocui"></userTask>
+    <endEvent id="sid-DC75E7D4-4E33-4345-A1BD-44E87B0100D6"></endEvent>
+    <exclusiveGateway id="sid-4DDE31DE-EFA5-4238-B958-3AEB0F45612E"></exclusiveGateway>
+    <sequenceFlow id="sid-6C314FFE-3C6F-43EC-9E5B-0AFA717C4F2E" sourceRef="sid-7E4060DA-1852-4144-BAD6-1FF14BF43CA6" targetRef="sid-4DDE31DE-EFA5-4238-B958-3AEB0F45612E"></sequenceFlow>
+    <sequenceFlow id="sid-2EA9F676-2F74-4A3D-BE87-2FFCFFA5423B" sourceRef="sid-9A46D92A-11B6-4D7F-8B8B-37E4CA9EE31D" targetRef="sid-1EC610BC-E793-4C93-B914-9BF494CFAF52"></sequenceFlow>
+    <sequenceFlow id="sid-6967F66B-0158-4B82-AFAA-71547DBDF519" sourceRef="sid-913018C1-B6B6-4502-973D-9FBC20D67082" targetRef="sid-1EC610BC-E793-4C93-B914-9BF494CFAF52"></sequenceFlow>
+    <sequenceFlow id="sid-7D1C71B0-558A-4241-8CD7-CF5AD9C4E2EA" sourceRef="sid-1EC610BC-E793-4C93-B914-9BF494CFAF52" targetRef="sid-DC75E7D4-4E33-4345-A1BD-44E87B0100D6"></sequenceFlow>
+    <sequenceFlow id="sid-963B4808-8DEA-4A59-AC9D-5EA98FC950E7" name="小于等于2天" sourceRef="sid-4DDE31DE-EFA5-4238-B958-3AEB0F45612E" targetRef="sid-9A46D92A-11B6-4D7F-8B8B-37E4CA9EE31D">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${day<=2}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="sid-DD9C2A69-0393-4769-BAEF-33E90317B97F" name="大于2天" sourceRef="sid-4DDE31DE-EFA5-4238-B958-3AEB0F45612E" targetRef="sid-913018C1-B6B6-4502-973D-9FBC20D67082">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${day>2}]]></conditionExpression>
+    </sequenceFlow>
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_qingjia002">
+    <bpmndi:BPMNPlane bpmnElement="qingjia002" id="BPMNPlane_qingjia002">
+      <bpmndi:BPMNShape bpmnElement="sid-7E4060DA-1852-4144-BAD6-1FF14BF43CA6" id="BPMNShape_sid-7E4060DA-1852-4144-BAD6-1FF14BF43CA6">
+        <omgdc:Bounds height="30.0" width="30.0" x="255.0" y="229.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-913018C1-B6B6-4502-973D-9FBC20D67082" id="BPMNShape_sid-913018C1-B6B6-4502-973D-9FBC20D67082">
+        <omgdc:Bounds height="80.0" width="100.0" x="405.0" y="387.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-9A46D92A-11B6-4D7F-8B8B-37E4CA9EE31D" id="BPMNShape_sid-9A46D92A-11B6-4D7F-8B8B-37E4CA9EE31D">
+        <omgdc:Bounds height="80.0" width="100.0" x="686.5" y="204.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-1EC610BC-E793-4C93-B914-9BF494CFAF52" id="BPMNShape_sid-1EC610BC-E793-4C93-B914-9BF494CFAF52">
+        <omgdc:Bounds height="80.0" width="100.0" x="686.5" y="387.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-DC75E7D4-4E33-4345-A1BD-44E87B0100D6" id="BPMNShape_sid-DC75E7D4-4E33-4345-A1BD-44E87B0100D6">
+        <omgdc:Bounds height="28.0" width="28.0" x="885.0" y="413.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-4DDE31DE-EFA5-4238-B958-3AEB0F45612E" id="BPMNShape_sid-4DDE31DE-EFA5-4238-B958-3AEB0F45612E">
+        <omgdc:Bounds height="40.0" width="40.0" x="435.0" y="224.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge bpmnElement="sid-6967F66B-0158-4B82-AFAA-71547DBDF519" id="BPMNEdge_sid-6967F66B-0158-4B82-AFAA-71547DBDF519">
+        <omgdi:waypoint x="505.0" y="427.0"></omgdi:waypoint>
+        <omgdi:waypoint x="686.5" y="427.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-2EA9F676-2F74-4A3D-BE87-2FFCFFA5423B" id="BPMNEdge_sid-2EA9F676-2F74-4A3D-BE87-2FFCFFA5423B">
+        <omgdi:waypoint x="736.5" y="284.0"></omgdi:waypoint>
+        <omgdi:waypoint x="736.5" y="387.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-963B4808-8DEA-4A59-AC9D-5EA98FC950E7" id="BPMNEdge_sid-963B4808-8DEA-4A59-AC9D-5EA98FC950E7">
+        <omgdi:waypoint x="474.53386809269165" y="244.46613190730838"></omgdi:waypoint>
+        <omgdi:waypoint x="686.5" y="244.08896797153025"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-DD9C2A69-0393-4769-BAEF-33E90317B97F" id="BPMNEdge_sid-DD9C2A69-0393-4769-BAEF-33E90317B97F">
+        <omgdi:waypoint x="455.4478021978022" y="263.5521978021978"></omgdi:waypoint>
+        <omgdi:waypoint x="455.1095890410959" y="387.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-6C314FFE-3C6F-43EC-9E5B-0AFA717C4F2E" id="BPMNEdge_sid-6C314FFE-3C6F-43EC-9E5B-0AFA717C4F2E">
+        <omgdi:waypoint x="285.0" y="244.0"></omgdi:waypoint>
+        <omgdi:waypoint x="435.0" y="244.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-7D1C71B0-558A-4241-8CD7-CF5AD9C4E2EA" id="BPMNEdge_sid-7D1C71B0-558A-4241-8CD7-CF5AD9C4E2EA">
+        <omgdi:waypoint x="786.5" y="427.0"></omgdi:waypoint>
+        <omgdi:waypoint x="885.0" y="427.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>
